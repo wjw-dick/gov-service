@@ -1,4 +1,4 @@
-﻿﻿$root = Split-Path -Parent $PSScriptRoot
+﻿$root = Split-Path -Parent $PSScriptRoot
 $pids = Join-Path $root '.runtime\pids'
 if (-not (Test-Path $pids)) { Write-Host '没有运行中的服务'; exit 0 }
 

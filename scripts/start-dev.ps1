@@ -1,4 +1,4 @@
-﻿﻿# 机关服务平台开发环境一键启动
+﻿# 机关服务平台开发环境一键启动
 # 使用：powershell -ExecutionPolicy Bypass -File scripts/start-dev.ps1
 
 $ErrorActionPreference = 'Stop'
