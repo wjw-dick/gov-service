@@ -1,0 +1,7 @@
+<view class="container" wx:if="{{notice}}">
+  <view class="card">
+    <view class="card-title">{{notice.title}}</view>
+    <view class="muted">{{notice.publishedAt}} · {{notice.createdByName}}</view>
+    <rich-text nodes="{{notice.content}}" style="margin-top: 24rpx; line-height: 1.8;"></rich-text>
+  </view>
+</view>

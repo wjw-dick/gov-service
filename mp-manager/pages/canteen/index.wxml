@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">待处理订单 <text class="muted">共 {{list.length}} 单</text></view>
+    <view class="list-item" wx:for="{{list}}" wx:key="id">
+      <view class="row"><text class="muted">{{item.orderNo}}</text><text class="status">已预约</text></view>
+      <view class="value" style="margin-top: 8rpx;">{{item.dishName}} × {{item.quantity}}</view>
+      <view class="muted">{{item.userName}} · {{item.scheduleDate}} · {{item.mealType}}</view>
+      <view class="row" style="margin-top: 12rpx;">
+        <text class="muted">¥{{item.amount}}</text>
+        <text class="btn-sm btn-success" data-id="{{item.id}}" bindtap="complete">标记完成</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{list.length === 0}}">暂无待处理订单</view>
+  </view>
+</view>

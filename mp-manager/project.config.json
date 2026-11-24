@@ -1,0 +1,7 @@
+{
+  "desc": "机关服务平台移动管理端",
+  "setting": { "urlCheck": false, "es6": true, "postcss": true, "minified": true },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "gov-service-mp-manager"
+}

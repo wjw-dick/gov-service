@@ -1,0 +1,38 @@
+<view>
+  <view class="tabs">
+    <view class="tab {{tab === 'apply' ? 'active' : ''}}" data-tab="apply" bindtap="switchTab">我要报修</view>
+    <view class="tab {{tab === 'my' ? 'active' : ''}}" data-tab="my" bindtap="switchTab">我的报修</view>
+  </view>
+  <view class="container" wx:if="{{tab === 'apply'}}">
+    <view class="card">
+      <view class="form-item"><text class="label">办公区</text><picker range="{{areas}}" value="{{areaIndex}}" bindchange="onArea"><text class="value">{{areas[areaIndex]}}</text></picker></view>
+      <view class="form-item"><text class="label">报修类型</text><picker range="{{types}}" value="{{typeIndex}}" bindchange="onType"><text class="value">{{types[typeIndex]}}</text></picker></view>
+      <view class="form-item"><text class="label">具体位置</text><input data-field="address" bindinput="onInput" placeholder="楼栋 / 楼层 / 房间" /></view>
+      <view class="form-item"><text class="label">联系电话</text><input data-field="applicantPhone" bindinput="onInput" placeholder="便于维修人员联系" /></view>
+      <view class="form-item"><text class="label">问题描述</text><textarea class="textarea" data-field="description" bindinput="onInput" placeholder="请描述故障情况" /></view>
+      <view class="images">
+        <image wx:for="{{images}}" wx:key="*this" src="{{item}}" mode="aspectFill" class="thumb" />
+        <view class="thumb add" bindtap="chooseImage">+</view>
+      </view>
+      <view class="btn" bindtap="submit">提交报修</view>
+      <view class="muted" style="margin-top: 16rpx;">受理或派单前可取消，完成后可评价。</view>
+    </view>
+  </view>
+  <view class="container" wx:if="{{tab === 'my'}}">
+    <view class="card">
+      <view class="list-item" wx:for="{{list}}" wx:key="id">
+        <view class="row"><text class="muted">{{item.workOrderNo}}</text><text class="status">{{item.statusName}}</text></view>
+        <view class="value" style="margin-top: 8rpx;">{{item.title}}</view>
+        <view class="muted">{{item.areaName}} · {{item.createdAt}}</view>
+        <view class="row" style="margin-top: 12rpx;">
+          <view></view>
+          <view>
+            <text wx:if="{{item.status === 'PENDING_APPROVAL' || item.status === 'PENDING_DISPATCH'}}" class="btn btn-sm btn-danger" data-id="{{item.id}}" bindtap="cancel">取消</text>
+            <text wx:if="{{item.status === 'COMPLETED'}}" class="btn btn-sm" data-id="{{item.id}}" bindtap="evaluate">评价</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{list.length === 0}}">暂无报修记录</view>
+    </view>
+  </view>
+</view>

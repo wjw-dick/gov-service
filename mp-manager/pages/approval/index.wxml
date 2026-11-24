@@ -1,0 +1,24 @@
+<view>
+  <view class="tabs">
+    <view class="tab {{tab === 'HOUSEHOLD' ? 'active' : ''}}" data-tab="HOUSEHOLD" bindtap="switchTab">户籍</view>
+    <view class="tab {{tab === 'TELECOM' ? 'active' : ''}}" data-tab="TELECOM" bindtap="switchTab">通信</view>
+    <view class="tab {{tab === 'VEHICLE' ? 'active' : ''}}" data-tab="VEHICLE" bindtap="switchTab">用车</view>
+  </view>
+  <view class="container">
+    <view class="card">
+      <view class="list-item" wx:for="{{list}}" wx:key="id">
+        <view class="value">{{item.title}}</view>
+        <view class="muted">申请人：{{item.applicantName}} · {{item.createdAt}}</view>
+        <view class="muted" style="margin-top: 8rpx;">{{item.summary}}</view>
+        <view class="row" style="margin-top: 16rpx;">
+          <view></view>
+          <view>
+            <text class="btn-sm btn-success" data-id="{{item.id}}" bindtap="approve">通过</text>
+            <text class="btn-sm btn-danger" data-id="{{item.id}}" bindtap="reject">驳回</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{list.length === 0}}">暂无待审批事项</view>
+    </view>
+  </view>
+</view>

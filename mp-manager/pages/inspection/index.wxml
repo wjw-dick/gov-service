@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">维修代检申请</view>
+    <view class="list-item" wx:for="{{list}}" wx:key="id">
+      <view class="row"><text class="muted">{{item.applicationNo}}</text><text class="status">{{item.status}}</text></view>
+      <view class="value" style="margin-top: 8rpx;">{{item.applyType === 'REPAIR' ? '维修' : '代检'}} · {{item.plateNo}}</view>
+      <view class="muted">{{item.userName}} · {{item.description}}</view>
+      <view class="row" style="margin-top: 12rpx;">
+        <text class="muted">{{item.assigneeName || '未指派'}}</text>
+        <view>
+          <text wx:if="{{item.status === 'PENDING_DISPATCH'}}" class="btn-sm" data-id="{{item.id}}" bindtap="assign">指派</text>
+          <text wx:if="{{item.status === 'ASSIGNED' || item.status === 'PROCESSING'}}" class="btn-sm btn-success" data-id="{{item.id}}" bindtap="complete">录入结果</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{list.length === 0}}">暂无申请</view>
+  </view>
+</view>

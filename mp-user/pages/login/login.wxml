@@ -1,0 +1,15 @@
+<view class="login">
+  <view class="brand">
+    <view class="emblem">政</view>
+    <view class="title">机关服务平台</view>
+    <view class="sub">九类服务 · 一网通办</view>
+  </view>
+  <view class="panel">
+    <view class="form-item"><text class="label">单位编码</text><input data-field="tenantCode" value="{{tenantCode}}" bindinput="onInput" /></view>
+    <view class="form-item"><text class="label">用户名</text><input data-field="username" placeholder="统一身份认证账号" bindinput="onInput" /></view>
+    <view class="form-item"><text class="label">密码</text><input data-field="password" password placeholder="请输入密码" bindinput="onInput" /></view>
+    <view class="btn" bindtap="login">{{loading ? '登录中...' : '登 录'}}</view>
+    <view class="demo">演示账号：zhangsan / Staff@123</view>
+    <view class="demo">单位编码：yuanbenji</view>
+  </view>
+</view>

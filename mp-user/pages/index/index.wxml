@@ -1,0 +1,29 @@
+<view>
+  <view class="hero">
+    <view class="hero-title">您好，{{user.realName || '干警'}}</view>
+    <view class="hero-sub">{{user.deptName || '院本级'}} · 今天也要高效办事</view>
+  </view>
+  <view class="container" style="margin-top: -32rpx;">
+    <view class="card">
+      <view class="grid">
+        <view class="grid-item" wx:for="{{entries}}" wx:key="name" data-url="{{item.url}}" data-tab="{{item.tab}}" bindtap="go">
+          <view class="grid-icon">{{item.icon}}</view>
+          <view class="grid-name">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="card" bindtap="callRepair">
+      <view class="row">
+        <text class="value">紧急报修电话</text>
+        <text class="status">一键拨号</text>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-title"><text>最新公告</text><text class="muted" bindtap="go" data-url="/pages/notice/list" data-tab="true">更多</text></view>
+      <view class="list-item" wx:for="{{notices}}" wx:key="id" data-id="{{item.id}}" bindtap="openNotice">
+        <view class="row"><text class="value">{{item.title}}</text><text class="muted">{{item.publishedAt}}</text></view>
+      </view>
+      <view class="empty" wx:if="{{notices.length === 0}}">暂无公告</view>
+    </view>
+  </view>
+</view>

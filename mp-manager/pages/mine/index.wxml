@@ -1,0 +1,14 @@
+<view>
+  <view class="hero">
+    <view class="hero-title">{{user.realName || '管理人员'}}</view>
+    <view class="hero-sub">{{user.deptName || '院本级'}} · {{user.username}}</view>
+  </view>
+  <view class="container" style="margin-top: -32rpx;">
+    <view class="card">
+      <view class="list-item"><view class="row"><text class="value">角色</text><text class="muted">{{user.roleCodes}}</text></view></view>
+      <view class="list-item"><view class="row"><text class="value">单位</text><text class="muted">{{user.tenantName || '院本级'}}</text></view></view>
+      <view class="list-item"><view class="row"><text class="value">个人信息</text><text class="muted">统一用户中心（只读）</text></view></view>
+    </view>
+    <view class="card" bindtap="logout"><view class="row"><text class="value" style="color: #dc2626;">退出登录</text><text class="muted">›</text></view></view>
+  </view>
+</view>

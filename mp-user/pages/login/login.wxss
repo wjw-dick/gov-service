@@ -1,0 +1,7 @@
+.login { min-height: 100vh; background: linear-gradient(160deg, #0f2a5c, #1d4ed8); padding: 120rpx 40rpx 40rpx; }
+.brand { text-align: center; color: #fff; margin-bottom: 48rpx; }
+.emblem { width: 120rpx; height: 120rpx; margin: 0 auto 24rpx; background: linear-gradient(135deg, #f0c040, #b8860b); border-radius: 28rpx; display: flex; align-items: center; justify-content: center; font-size: 60rpx; font-weight: 700; }
+.title { font-size: 44rpx; letter-spacing: 4rpx; }
+.sub { font-size: 24rpx; color: #c7d5ee; margin-top: 12rpx; }
+.panel { background: #fff; border-radius: 28rpx; padding: 32rpx 28rpx; }
+.demo { text-align: center; color: #9ca3af; font-size: 22rpx; margin-top: 20rpx; }

@@ -1,0 +1,5 @@
+.days { display: flex; background: #fff; }
+.day { flex: 1; text-align: center; padding: 24rpx 0; font-size: 26rpx; color: #6b7280; }
+.day.active { color: #1d4ed8; font-weight: 600; border-bottom: 4rpx solid #1d4ed8; }
+.dishes { display: flex; flex-wrap: wrap; gap: 12rpx; margin: 12rpx 0; }
+.dish { font-size: 22rpx; background: #f3f6fb; color: #4b5563; padding: 6rpx 16rpx; border-radius: 20rpx; }

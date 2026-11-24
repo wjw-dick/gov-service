@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">报修工单 <text class="muted">共 {{list.length}} 件</text></view>
+    <view class="list-item" wx:for="{{list}}" wx:key="id">
+      <view class="row"><text class="muted">{{item.workOrderNo}}</text><text class="status">{{item.statusName}}</text></view>
+      <view class="value" style="margin-top: 8rpx;">{{item.title}}</view>
+      <view class="muted">{{item.areaName}} · {{item.applicantName}} · {{item.createdAt}}</view>
+      <view class="row" style="margin-top: 12rpx;">
+        <text class="muted">{{item.assigneeName || '未指派'}}</text>
+        <view>
+          <text wx:if="{{item.status === 'PENDING_DISPATCH'}}" class="btn-sm" data-id="{{item.id}}" bindtap="dispatch">派单</text>
+          <text wx:if="{{item.status === 'DISPATCHED' || item.status === 'PROCESSING'}}" class="btn-sm btn-danger" data-id="{{item.id}}" bindtap="suspend">挂起</text>
+          <text wx:if="{{item.status === 'SUSPENDED'}}" class="btn-sm btn-success" data-id="{{item.id}}" bindtap="resume">恢复</text>
+          <text wx:if="{{item.status === 'DISPATCHED' || item.status === 'PROCESSING' || item.status === 'SUSPENDED'}}" class="btn-sm btn-success" data-id="{{item.id}}" bindtap="complete">完成</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{list.length === 0}}">暂无工单</view>
+  </view>
+</view>

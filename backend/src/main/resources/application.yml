@@ -1,0 +1,79 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: gov-service
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3307/gov_service?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true}
+    username: ${DB_USERNAME:gov}
+    password: ${DB_PASSWORD:GovDev@2026}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:0691b45e151f}
+      database: ${REDIS_DB:3}
+      timeout: 3000ms
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      continue-on-error: false
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 60MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:gov-service-jwt-secret-key-2026-please-change-in-production-9f8a7b6c5d4e3f2a1b}
+    expire-hours: 8
+  storage:
+    local-root: ${STORAGE_LOCAL_ROOT:D:/ai/gov-service/.runtime/uploads}
+    sign-secret: ${STORAGE_SIGN_SECRET:gov-service-file-sign-2026}
+  tenant:
+    default-code: yuanbenji
+  security:
+    two-factor-enabled: false
+    login-fail-limit: 5
+    lock-minutes: 10
+  cors:
+    allowed-origins: "*"
+
+logging:
+  level:
+    root: INFO
+    com.gov.service: INFO
+  file:
+    name: D:/ai/gov-service/.runtime/logs/backend.log

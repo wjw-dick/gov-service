@@ -1,0 +1,79 @@
+<view>
+  <view class="tabs" wx:if="{{type !== 'laundry'}}">
+    <view class="tab {{tab === 'apply' ? 'active' : ''}}" data-tab="apply" bindtap="switchTab">申请</view>
+    <view class="tab {{tab === 'my' ? 'active' : ''}}" data-tab="my" bindtap="switchTab">我的记录</view>
+  </view>
+
+  <view class="container" wx:if="{{type === 'laundry'}}">
+    <view class="card" wx:for="{{laundry}}" wx:key="id">
+      <view class="row"><text class="value">{{item.title}}</text><text class="status">{{item.price}}</text></view>
+      <view class="muted">{{item.category}}</view>
+      <rich-text nodes="{{item.description}}" style="margin-top: 16rpx; font-size: 26rpx; line-height: 1.7;"></rich-text>
+    </view>
+    <view class="muted" style="text-align: center; padding: 24rpx;">本期仅公示种类、价格与服务说明，暂不提供预约与取送。</view>
+  </view>
+
+  <view class="container" wx:if="{{type !== 'laundry' && tab === 'apply'}}">
+    <view class="card">
+      <block wx:if="{{type === 'household'}}">
+        <view class="form-item"><text class="label">服务事项</text>
+          <picker range="{{householdItems}}" range-key="itemName" value="{{itemIndex}}" bindchange="onHouseholdItem">
+            <text class="value">{{householdItems[itemIndex].itemName || '请选择'}}</text>
+          </picker>
+        </view>
+        <textarea class="textarea" data-field="content" bindinput="onInput" placeholder="请说明申请事由" />
+      </block>
+      <block wx:if="{{type === 'telecom'}}">
+        <view class="form-item"><text class="label">业务类型</text>
+          <picker range="{{telecomTypes}}" value="{{telecomIndex}}" bindchange="onTelecomType"><text class="value">{{telecomTypes[telecomIndex]}}</text></picker>
+        </view>
+        <view class="form-item"><text class="label">安装地址</text><input data-field="address" bindinput="onInput" placeholder="楼栋 / 楼层 / 房间" /></view>
+        <view class="form-item"><text class="label">联系电话</text><input data-field="applicantPhone" bindinput="onInput" /></view>
+        <textarea class="textarea" data-field="description" bindinput="onInput" placeholder="需求说明" />
+      </block>
+      <block wx:if="{{type === 'vehicle'}}">
+        <view class="form-item"><text class="label">起点</text><input data-field="startPoint" bindinput="onInput" /></view>
+        <view class="form-item"><text class="label">终点</text><input data-field="endPoint" bindinput="onInput" /></view>
+        <view class="form-item"><text class="label">用车日期</text><picker mode="date" bindchange="onDate"><text class="value">{{form.startDate || '请选择'}}</text></picker></view>
+        <view class="form-item"><text class="label">用车时间</text><picker mode="time" bindchange="onTime"><text class="value">{{form.startTimeClock || '请选择'}}</text></picker></view>
+        <view class="form-item"><text class="label">预计时长（小时）</text><input type="digit" data-field="durationHours" bindinput="onInput" /></view>
+        <view class="form-item"><text class="label">乘车人数</text><input type="number" data-field="passengerCount" bindinput="onInput" /></view>
+        <view class="form-item"><text class="label">乘车人</text><input data-field="passengers" bindinput="onInput" placeholder="姓名，多个用逗号分隔" /></view>
+        <textarea class="textarea" data-field="reason" bindinput="onInput" placeholder="用车事由" />
+      </block>
+      <block wx:if="{{type === 'inspection'}}">
+        <view class="form-item"><text class="label">申请类型</text>
+          <view class="row" style="flex: 1;">
+            <text class="status" data-value="INSPECTION" bindtap="onApplyType">车辆代检</text>
+            <text class="status" data-value="REPAIR" bindtap="onApplyType">车辆维修</text>
+          </view>
+        </view>
+        <view class="form-item"><text class="label">车牌号</text><input data-field="plateNo" bindinput="onInput" placeholder="如 京A·10001" /></view>
+        <textarea class="textarea" data-field="description" bindinput="onInput" placeholder="需求描述" />
+      </block>
+      <block wx:if="{{type === 'feedback'}}">
+        <view class="form-item"><text class="label">反馈类别</text>
+          <picker range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategory"><text class="value">{{categories[categoryIndex]}}</text></picker>
+        </view>
+        <textarea class="textarea" data-field="content" bindinput="onInput" placeholder="请描述您的诉求或建议" />
+      </block>
+
+      <view class="images" wx:if="{{type === 'household' || type === 'feedback'}}">
+        <image wx:for="{{images}}" wx:key="*this" src="{{item}}" mode="aspectFill" class="thumb" />
+        <view class="thumb add" bindtap="chooseImage">+</view>
+      </view>
+      <view class="btn" bindtap="submit">提交申请</view>
+    </view>
+  </view>
+
+  <view class="container" wx:if="{{type !== 'laundry' && tab === 'my'}}">
+    <view class="card">
+      <view class="list-item" wx:for="{{list}}" wx:key="id">
+        <view class="row"><text class="muted">{{item.no}}</text><text class="status">{{item.statusName}}</text></view>
+        <view class="value" style="margin-top: 8rpx;">{{item.title}}</view>
+        <view class="muted">{{item.time}}</view>
+      </view>
+      <view class="empty" wx:if="{{list.length === 0}}">暂无记录</view>
+    </view>
+  </view>
+</view>

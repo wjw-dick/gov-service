@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/approval/index",
+    "pages/repair/index",
+    "pages/vehicle/index",
+    "pages/canteen/index",
+    "pages/inspection/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "移动管理端",
+    "navigationBarBackgroundColor": "#0f2a5c",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f6fb"
+  },
+  "tabBar": {
+    "color": "#9ca3af",
+    "selectedColor": "#1d4ed8",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "工作台" },
+      { "pagePath": "pages/repair/index", "text": "报修" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

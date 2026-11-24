@@ -1,0 +1,10 @@
+<view class="container">
+  <input class="card" placeholder="搜索公告标题" bindconfirm="onSearch" bindinput="onSearch" />
+  <view class="card">
+    <view class="list-item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="open">
+      <view class="value">{{item.title}}</view>
+      <view class="muted">{{item.publishedAt}} · {{item.createdByName}}</view>
+    </view>
+    <view class="empty" wx:if="{{list.length === 0}}">暂无公告</view>
+  </view>
+</view>

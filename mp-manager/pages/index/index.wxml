@@ -1,0 +1,32 @@
+<view>
+  <view class="hero">
+    <view class="row">
+      <view>
+        <view class="hero-title">工作台</view>
+        <view class="hero-sub">{{user.realName}} · {{user.deptName}}</view>
+      </view>
+      <text class="status" style="background: rgba(255,255,255,0.2); color: #fff;">{{user.roleCodes ? user.roleCodes[0] : ''}}</text>
+    </view>
+  </view>
+  <view class="container" style="margin-top: -32rpx;">
+    <view class="stat-row">
+      <view class="stat"><view class="num red">{{dashboard.pendingDispatch || 0}}</view><view class="label">待派单</view></view>
+      <view class="stat"><view class="num">{{dashboard.pendingApproval || 0}}</view><view class="label">待审批</view></view>
+      <view class="stat"><view class="num">{{dashboard.pendingOrders || 0}}</view><view class="label">餐饮订单</view></view>
+      <view class="stat"><view class="num red">{{dashboard.myApprovals || 0}}</view><view class="label">我的待办</view></view>
+    </view>
+    <view class="card">
+      <view class="card-title">移动办公</view>
+      <view class="shortcut-row">
+        <view class="shortcut" wx:for="{{shortcuts}}" wx:key="name" data-url="{{item.url}}" bindtap="go">
+          <view class="icon">{{item.icon}}</view>
+          <view class="name">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-title">提示</view>
+      <view class="muted" style="line-height: 1.8;">现场处置在移动端完成，资源配置、批量操作与统计报表请在 PC 管理端处理。工单状态以服务端为准，操作后请下拉刷新。</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+{
+  "desc": "机关服务平台申请端",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "gov-service-mp-user"
+}

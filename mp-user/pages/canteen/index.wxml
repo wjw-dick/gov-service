@@ -1,0 +1,29 @@
+<view>
+  <view class="days">
+    <view wx:for="{{days}}" wx:key="value" class="day {{activeDay === index ? 'active' : ''}}" data-index="{{index}}" bindtap="switchDay">{{item.label}}</view>
+  </view>
+  <view class="container">
+    <view class="card">
+      <view class="card-title"><text>可预约日程</text><text class="muted" bindtap="toggleMine">{{showMine ? '看日程' : '我的预约(' + myOrders.length + ')'}}</text></view>
+      <block wx:if="{{!showMine}}">
+        <view class="list-item" wx:for="{{schedules}}" wx:key="id">
+          <view class="row"><text class="value">{{item.mealType}} · {{item.scene}}</text><text class="muted">余 {{item.remain}}/{{item.capacity}}</text></view>
+          <view class="muted">{{item.canteenName}} · {{item.scheduleDate}}</view>
+          <view class="dishes"><text wx:for="{{item.dishes}}" wx:for-item="dish" wx:key="id" class="dish">{{dish.dishName}} ¥{{dish.price}}</text></view>
+          <view class="row"><text class="muted">{{item.remark}}</text><text class="btn btn-sm" data-item="{{item}}" bindtap="reserve">预约</text></view>
+        </view>
+        <view class="empty" wx:if="{{schedules.length === 0}}">当日暂无可预约日程</view>
+      </block>
+      <block wx:else>
+        <view class="list-item" wx:for="{{myOrders}}" wx:key="id">
+          <view class="row"><text class="muted">{{item.orderNo}}</text><text class="status">{{item.status}}</text></view>
+          <view class="value">{{item.dishName}} × {{item.quantity}}</view>
+          <view class="row"><text class="muted">{{item.createdAt}}</text>
+            <text wx:if="{{item.status === 'RESERVED'}}" class="btn btn-sm btn-danger" data-id="{{item.id}}" bindtap="cancelOrder">取消</text>
+          </view>
+        </view>
+        <view class="empty" wx:if="{{myOrders.length === 0}}">暂无预约</view>
+      </block>
+    </view>
+  </view>
+</view>

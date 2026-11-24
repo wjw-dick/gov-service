@@ -1,0 +1,4 @@
+{
+  "desc": "配置小程序页面访问路径",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

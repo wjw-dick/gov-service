@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/notice/list",
+    "pages/notice/detail",
+    "pages/repair/index",
+    "pages/canteen/index",
+    "pages/service/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "机关服务平台",
+    "navigationBarBackgroundColor": "#1d4ed8",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f6fb"
+  },
+  "tabBar": {
+    "color": "#9ca3af",
+    "selectedColor": "#1d4ed8",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/notice/list", "text": "公告" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

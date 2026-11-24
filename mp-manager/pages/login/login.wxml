@@ -1,0 +1,15 @@
+<view class="login">
+  <view class="brand">
+    <view class="emblem">政</view>
+    <view class="title">移动管理端</view>
+    <view class="sub">移动审批 · 派单调度 · 现场处置</view>
+  </view>
+  <view class="panel">
+    <view class="form-item"><text class="label">单位编码</text><input data-field="tenantCode" value="{{tenantCode}}" bindinput="onInput" /></view>
+    <view class="form-item"><text class="label">账号</text><input data-field="username" placeholder="管理账号" bindinput="onInput" /></view>
+    <view class="form-item"><text class="label">密码</text><input data-field="password" password placeholder="请输入密码" bindinput="onInput" /></view>
+    <view class="btn" bindtap="login">{{loading ? '登录中...' : '登 录'}}</view>
+    <view class="demo">演示：repair / Repair@123（报修中心）</view>
+    <view class="demo">approver / Approve@123（审批人员）</view>
+  </view>
+</view>

@@ -1,0 +1,36 @@
+<view>
+  <view class="tabs">
+    <view class="tab {{tab === 'dispatch' ? 'active' : ''}}" data-tab="dispatch" bindtap="switchTab">待调度</view>
+    <view class="tab {{tab === 'plans' ? 'active' : ''}}" data-tab="plans" bindtap="switchTab">司机计划</view>
+  </view>
+  <view class="container">
+    <view class="card" wx:if="{{tab === 'dispatch'}}">
+      <view class="list-item" wx:for="{{applications}}" wx:key="id">
+        <view class="row"><text class="muted">{{item.applicationNo}}</text><text class="status">已审批</text></view>
+        <view class="value" style="margin-top: 8rpx;">{{item.startPoint}} → {{item.endPoint}}</view>
+        <view class="muted">{{item.userName}} · {{item.passengerCount}} 人 · {{item.startTime}}</view>
+        <view class="row" style="margin-top: 12rpx;">
+          <text class="muted">{{item.passengers || '未填写乘车人'}}</text>
+          <text class="btn-sm" data-id="{{item.id}}" bindtap="dispatch">调度</text>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{applications.length === 0}}">暂无待调度申请</view>
+    </view>
+    <view class="card" wx:if="{{tab === 'plans'}}">
+      <view class="list-item" wx:for="{{plans}}" wx:key="id">
+        <view class="row"><text class="muted">{{item.applicationNo}}</text><text class="status">{{item.status}}</text></view>
+        <view class="value" style="margin-top: 8rpx;">{{item.plateNo}} · {{item.startPoint}} → {{item.endPoint}}</view>
+        <view class="muted">{{item.userName}} · {{item.planStart}}</view>
+        <view class="row" style="margin-top: 12rpx;">
+          <text></text>
+          <view>
+            <text wx:if="{{item.status === 'DISPATCHED'}}" class="btn-sm" data-id="{{item.applicationId}}" data-action="PICKUP" bindtap="act">提车</text>
+            <text wx:if="{{item.status === 'DISPATCHED'}}" class="btn-sm btn-success" data-id="{{item.applicationId}}" data-action="DEPART" bindtap="act">出车</text>
+            <text wx:if="{{item.status === 'IN_USE'}}" class="btn-sm btn-danger" data-id="{{item.applicationId}}" data-action="RETURN" bindtap="act">还车</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{plans.length === 0}}">暂无司机计划</view>
+    </view>
+  </view>
+</view>
